@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İSG Risk Simülatörü</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+    /* --- TABELA BÖLÜMÜ TASARIMI --- */
+    
+    .tabela-grid {
+        display: grid;
+        /* BURAYI DEĞİŞTİRDİK: Yan yana tam 4 tane sığdır */
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 20px; 
+        padding: 20px 0;
+    }
+    
+    /* Mobil uyumluluk: Ekran küçülürse (tablet/telefon) 2'şerli olsun */
+    @media (max-width: 900px) {
+        .tabela-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    /* Her bir tabelanın kartı */
+    .tabela-card {
+        background: #fff; 
+        border: 1px solid #ddd; 
+        border-radius: 10px; 
+        padding: 15px;
+        text-align: center; 
+        transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    }
+    
+    .tabela-card:hover {
+        transform: translateY(-5px); 
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+        border-color: #3498db; 
+    }
+    
+    .tabela-card img {
+        width: 100%;
+        height: 180px; 
+        object-fit: contain; 
+        margin-bottom: 10px;
+    }
+    
+    .tabela-card h3 {
+        font-size: 1.1rem;
+        color: #333;
+        margin: 0;
+        font-weight: 600;
+    }
+    
+    .ozel-kart img {
+        height: 200px; 
+    }
+</style>
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fa-solid fa-helmet-safety"></i> İSG Simülatörü</h1>
+            </div>
+            <nav>
+   <ul>
+                    <li><a href="index.html"class="active">Ana Sayfa</a></li>
+                    <li><a href="risk.php">Simülatör</a></li>
+                    <li><a href="quiz.html">Risk Avcısı (Quiz)</a></li>
+                    <li><a href="oyun.html">İSG Oyunu</a></li>
+                    <li><a href="meslek_hastaliklari.html">Meslek Hastalıkları</a></li>
+                    <li><a href="videolar.html">Eğitim Videoları</a></li>
+                    <li><a href="about.html" >Hakkında</a></li>
+                    <li><a href="contact.php">İletişim</a></li>
+                </ul>
+</nav>
+            
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="hero-content">
+                <h2>İş Güvenliğinde Riskleri Sıfıra İndirin</h2>
+                <p>İnteraktif risk analizi aracı ile tehlikeleri önceden belirleyin, önleminizi alın.</p>
+                <br>
+                <a href="risk.php" class="btn-primary">
+                    Risk Analizine Başla <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="features container">
+            <article class="feature-card">
+                <i class="fa-solid fa-calculator"></i>
+                <h3>Otomatik Hesaplama</h3>
+                <p>5x5 L Tipi Matris yöntemine göre risk skorunuzu anında hesaplayın.</p>
+            </article>
+            <article class="feature-card">
+                <i class="fa-solid fa-file-pdf"></i>
+                <h3>Raporlama</h3>
+                <p>Analiz sonuçlarınızı kaydedin ve veritabanında saklayın.</p>
+            </article>
+            <article class="feature-card">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <h3>Mobil Uyumlu</h3>
+                <p>Sahada tablet veya telefon üzerinden anlık veri girişi yapın.</p>
+            </article>
+        </section>
+
+        <section class="info-section container">
+            <h2 style="text-align: center; margin-bottom: 30px;">Güvenlik Ekipmanları ve Anlamları</h2>
+            
+            <div class="flip-card-container">
+                
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                            <h3>Baret</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>Başı düşen cisimlere ve darbelere karşı korur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-hand-paper"></i>
+                            <h3>İş Eldiveni</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>Elleri kesiklere, kimyasallara ve yanıklara karşı korur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-ear-listen"></i>
+                            <h3>Kulak Koruyucu</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>85 dB üzerindeki gürültülü ortamlarda işitme kaybını önler.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-user-shield"></i> 
+                            <h3>Emniyet Kemeri</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>Yüksekte çalışırken düşmeyi engeller ve hayata bağlar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-shoe-prints"></i>
+                            <h3>Ayak Koruyucu</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>Ağır cisimlerin düşmesi, sivri cisimlerin batması ve kaygan zeminlere karşı korur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-vest"></i>
+                            <h3>İş Elbisesi</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>Vücudu kimyasallardan, aşırı sıcak/soğuktan ve kesici maddelerden korur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-head-side-mask"></i>
+                            <h3>Solunum Maskesi</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>Tozlu, dumanlı ve gazlı ortamlarda zehirlenmeleri ve solunum hastalıklarını önler.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-mask-face"></i>
+                            <h3>Yüz Koruyucu</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>Kaynak veya taşlama sırasında sıçrayan kıvılcım ve parçacıklara karşı yüzü korur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-glasses"></i>
+                            <h3>Göz Koruyucu</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Neden Takılır?</h3>
+                            <p>Toz, metal çapağı ve zararlı ışınlara karşı gözleri körlük riskinden korur.</p>
+                        </div>
+                    </div>
+                </div>
+            
+            </div> </section>
+          <section id="tabelalar" class="page-section">
+    <div class="container">
+        
+        <h2 class="section-title" style="text-align: center;">İş Güvenliği ve Uyarı Levhaları</h2>
+        <div class="tabela-grid">
+
+            <div class="tabela-card ozel-kart">
+                <img src="assets/img/indir.png" alt="Önce İş Güvenliği">
+                <h3>Önce İş Güvenliği</h3>
+            </div>
+
+            <div class="tabela-card">
+                <img src="assets/img/sigaraicilmez.png" alt="Sigara İçilmez">
+                <h3>Sigara İçilmez</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/yetkisizpg.jpeg" alt="Yetkisiz Personel Giremez">
+                <h3>Yetkisiz Personel Giremez</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/asılıyükad.jpeg" alt="Asılı Yük Altında Durma">
+                <h3>Asılı Yük Altında Durma</h3>
+            </div>
+
+            <div class="tabela-card">
+                <img src="assets/img/baret.jpeg" alt="Baret Takmak Mecburidir">
+                <h3>Baret Takmak Mecburidir</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/gözlük.png" alt="İş Gözlüğü Kullan">
+                <h3>İş Gözlüğü Kullan</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/eldiven.png" alt="Koruyucu Eldiven Giy">
+                <h3>Koruyucu Eldiven Giy</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/ayakkabı.png" alt="İş Ayakkabısı Giy">
+                <h3>İş Ayakkabısı Giy</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/kulak.jpeg" alt="Kulak Koruyucu Kullan">
+                <h3>Kulak Koruyucu Kullan</h3>
+            </div>
+
+            <div class="tabela-card">
+                <img src="assets/img/elektrik.png" alt="Dikkat! Elektrik Tehlikesi">
+                <h3>Dikkat! Elektrik Tehlikesi</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/zemin.jpeg" alt="Dikkat! Kaygan Zemin">
+                <h3>Dikkat! Kaygan Zemin</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/forklift.png" alt="Dikkat! Forklift Çıkabilir">
+                <h3>Dikkat! Forklift Çıkabilir</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/yanici.jpeg" alt="Dikkat! Yanıcı Madde">
+                <h3>Dikkat! Yanıcı Madde</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/cisim.jpeg" alt="Dikkat! Düşen Cisim Tehlikesi">
+                <h3>Dikkat! Düşen Cisim Tehlikesi</h3>
+            </div>
+
+            <div class="tabela-card">
+                <img src="assets/img/acil.png" alt="Acil Çıkış">
+                <h3>Acil Çıkış</h3>
+            </div>
+            <div class="tabela-card">
+                <img src="assets/img/söndürücü.png" alt="Yangın Söndürücü">
+                <h3>Yangın Söndürücü</h3>
+            </div>
+
+        </div>
+    </div>
+</section>  
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 İSG Risk Simülatörü Projesi. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

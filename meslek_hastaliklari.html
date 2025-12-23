@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meslek Hastalıkları - İSG Simülatörü</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fa-solid fa-helmet-safety"></i> İSG Simülatörü</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="risk.php">Simülatör</a></li>
+                    <li><a href="quiz.html">Risk Avcısı (Quiz)</a></li>
+                    <li><a href="oyun.html">İSG Oyunu</a></li>
+                    <li><a href="meslek_hastaliklari.html" class="active">Meslek Hastalıkları</a></li>
+                    <li><a href="videolar.html">Eğitim Videoları</a></li>
+                    <li><a href="about.html">Hakkında</a></li>
+                    <li><a href="contact.php">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="marquee-container">
+        <marquee behavior="scroll" direction="left">
+            DİKKAT! Meslek hastalıkları önlenebilir hastalıklardır. Erken teşhis hayat kurtarır! -- Gürültülü ortamlarda kulaklık takınız. -- Tozlu ortamlarda maske kullanınız.
+        </marquee>
+    </div>
+
+    <div class="page-title-section">
+        <div class="container">
+            <h2>Meslek Hastalıkları Rehberi</h2>
+            <hr style="width: 50%; margin: 10px auto; border-top: 2px solid #e67e22;">
+            <p>İş yeri kaynaklı sağlık risklerini tanıyın, hastalık türlerini öğrenin.</p>
+        </div>
+    </div>
+
+    <div class="container main-content">
+        
+        <div class="anchor-menu">
+            <h3>İçindekiler</h3>
+            <a href="#tanim"><i class="fa-solid fa-book"></i> Tanım</a>
+            <a href="#tablo"><i class="fa-solid fa-table"></i> Sınıflandırma Tablosu</a>
+            <a href="#vucut"><i class="fa-solid fa-user-doctor"></i> Etkilenen Bölgeler</a>
+        </div>
+
+        <div id="tanim" class="sim-card mb-40">
+            <p class="big-text">Meslek Hastalığı Nedir?</p>
+            <p>
+                Sigortalının çalıştırıldığı işin niteliğine göre tekrarlanan bir sebeple veya işin yürütüm şartları yüzünden uğradığı geçici veya sürekli hastalık, bedensel veya ruhsal özürlülük halleridir.
+                &nbsp;&nbsp;&nbsp;&nbsp; (5510 Sayılı Kanun)
+            </p>
+            <p class="small-text">Not: Bu tanım Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu'ndan alınmıştır.</p>
+        </div>
+
+        <div id="tablo" class="sim-card mb-40">
+            <h3>Hastalık Sınıflandırma Tablosu</h3>
+            <p>Aşağıdaki tablo, meslek hastalıklarını gruplara ayırmaktadır.</p>
+            
+            <table class="disease-table">
+                <thead>
+                    <tr>
+                        <th>Grup Adı </th>
+                        <th>Hastalık Örneği </th>
+                        <th>Risk Faktörü </th>
+                        <th>Durum </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A Grubu (Kimyasal)</td>
+                        <td>Kurşun Zehirlenmesi</td>
+                        <td>Boya, Akü Sanayi</td>
+                        <td>Yaygın</td>
+                    </tr>
+                    <tr>
+                        <td>B Grubu (Cilt)</td>
+                        <td>Mesleki Deri Kanseri</td>
+                        <td>Ultraviyole Işınlar</td>
+                        <td>Önlenebilir</td>
+                    </tr>
+                    <tr>
+                        <td>C Grubu (Solunum)</td>
+                        <td>Silikozis</td>
+                        <td>Maden Tozları</td>
+                        <td>Tehlikeli</td>
+                    </tr>
+                    <tr>
+                        <td>D Grubu (Bulaşıcı)</td>
+                        <td>Hepatit B</td>
+                        <td>Sağlık Sektörü</td>
+                        <td>Aşı Mevcut</td>
+                    </tr>
+                    <tr>
+                        <td>E Grubu (Fiziksel)</td>
+                        <td>İşitme Kaybı</td>
+                        <td>Yüksek Gürültü</td>
+                        <td>Kalıcı Hasar</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+<section style="margin-bottom: 100px;">
+        <div id="vucut" class="sim-card">
+            <h3>Vücutta Etkilenen Bölgeler</h3>
+            <p>Aşağıdaki görselde; Baş, Göğüs, Eller veya <b>Ayaklara</b> tıklayarak ilgili hastalığa gidin.</p>
+            
+            <div style="text-align: center;">
+                <img src="assets/img/insanvucudu.jpg" alt="İnsan Vücudu" usemap="#bodyMap" style="max-width: 300px; border: 1px solid #ddd;">
+                
+                <map name="bodyMap">
+                    <area shape="rect" coords="100,0,200,80" href="https://tr.wikipedia.org/wiki/Psikolojik_travma" target="_blank" alt="Psikolojik">
+                    <area shape="circle" coords="150,120,40" href="https://tr.wikipedia.org/wiki/Silikozis" target="_blank" alt="Akciğer">
+                    <area shape="rect" coords="0,150,60,250" href="https://tr.wikipedia.org/wiki/Dermatit" target="_blank" alt="Deri">
+                    <area shape="rect" coords="240,150,300,250" href="https://tr.wikipedia.org/wiki/Dermatit" target="_blank" alt="Deri Sağ">
+                    <area shape="rect" coords="80,300,220,450" href="https://tr.wikipedia.org/wiki/Varis_(hastalık)" target="_blank" alt="Ayaklar">
+                </map>
+                
+                <p class="small-text" style="margin-top: 15px; margin-bottom: 15px;">(Resmin ilgili bölgelerine tıklayarak detaylı bilgi alabilirsiniz.)</p>
+            </div>
+        </div>
+</section>
+    </div> 
+    <footer>
+        <div class="container">
+            <p>© 2024 İSG Risk Simülatörü Projesi. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

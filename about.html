@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkında - İSG Simülatörü</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Genel Renkler */
+        .text-navy { color: #0d2c56 !important; }
+        
+        /* HEADER / NAVBAR */
+        header { background-color: #2c3e50 !important; padding: 22px 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        header .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .logo h1 { color: #ffffff !important; font-size: 24px; font-weight: 700; margin: 0; display: flex; align-items: center; }
+        .fa-helmet-safety { color: #e67e22 !important; margin-right: 10px; font-size: 28px; }
+        
+        header nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 25px; }
+        header nav ul li a { color: #ffffff !important; text-decoration: none; font-size: 16px; font-weight: 600; transition: color 0.3s; }
+        header nav ul li a:hover, header nav ul li a.active { color: #e67e22 !important; }
+
+        /* REKLAM KUTUSU TASARIMI */
+        .ad-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%);
+            border: 2px dashed #e67e22;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            margin: 30px 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.1);
+            position: relative;
+        }
+        .ad-box:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(230, 126, 34, 0.2); }
+        .ad-btn { background-color: #e67e22; color: white; border: none; padding: 10px 25px; border-radius: 25px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.3s ease; display: inline-flex; align-items: center; justify-content: center; }
+        .ad-btn:hover { background-color: #d35400; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fa-solid fa-helmet-safety"></i> İSG Simülatörü</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="simulator.php">Simülatör</a></li>
+                    <li><a href="quiz.html">Risk Avcısı (Quiz)</a></li>
+                    <li><a href="oyun.html">İSG Oyunu</a></li>
+                    <li><a href="meslek_hastaliklari.html">Meslek Hastalıkları</a></li>
+                    <li><a href="videolar.html">Eğitim Videoları</a></li>
+                    <li><a href="about.html" class="active">Hakkında</a></li>
+                    <li><a href="contact.php">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container mt-5 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-5">
+                
+                <h2 class="card-title mb-4 text-navy border-bottom pb-2 font-weight-bold">Sayfa Hakkında</h2>
+
+                <div class="mb-4">
+                    <h4 class="h5 font-weight-bold text-navy">İş Sağlığı ve Güvenliği (İSG) Nedir?</h4>
+                    <p class="text-muted">
+                        İş Sağlığı ve Güvenliği; iş yerlerinde işin yürütülmesi sırasında, çeşitli nedenlerden kaynaklanan sağlığa zarar verebilecek şartlardan korunmak amacıyla yapılan sistemli ve bilimsel çalışmalardır. Bu platform, bu bilinci dijital araçlarla pekiştirmek için tasarlanmıştır.
+                    </p>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="h5 font-weight-bold text-navy mb-3">Bu Platformda Neler Var?</h4>
+                    
+                    <div class="row g-4">
+                        
+                        <div class="col-md-4">
+                            <h6 class="text-dark font-weight-bold"><i class="fa-solid fa-calculator text-warning"></i> İSG Simülatörü</h6>
+                            <p class="small text-muted">
+                                İş yerindeki potansiyel riskleri belirleyip, L Tipi Matris yöntemine göre risk skorlarını hesaplayabileceğiniz interaktif analiz aracı.
+                            </p>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h6 class="text-dark font-weight-bold"><i class="fa-solid fa-bullseye text-danger"></i> Risk Avcısı (Quiz)</h6>
+                            <p class="small text-muted">
+                                İSG bilginizi ölçebileceğiniz, farklı senaryolar ve sorularla donatılmış, öğrenmeyi eğlenceli hale getiren test bölümü.
+                            </p>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h6 class="text-dark font-weight-bold"><i class="fa-solid fa-video text-primary"></i> Eğitim Videoları</h6>
+                            <p class="small text-muted">
+                                İş güvenliği uzmanları ve çalışanlar için hazırlanmış, görsel anlatımlarla desteklenen güncel eğitim materyalleri.
+                            </p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <h6 class="text-dark font-weight-bold"><i class="fa-solid fa-gamepad text-success"></i> İSG Oyunu</h6>
+                            <p class="small text-muted">
+                                <p>
+                                      İş güvenliği sadece bilgi değil, aynı zamanda dikkat ve refleks işidir! 
+                                     Bu arcade tarzı oyunda, yukarıdan düşen <b>Baret, Yangın Tüpü, Gözlük</b> gibi koruyucu ekipmanları toplayarak puan kazanmaya çalışırken; 
+                                    <b>Tuğla, Ateş ve Muz Kabuğu</b> gibi tehlikelerden kaçarak hayatta kalmaya çalışacaksınız. 
+                                 Bakalım en yüksek skoru yapıp "İSG Kahramanı" olabilecek misiniz?
+                            
+                            </p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <h6 class="text-dark font-weight-bold"><i class="fa-solid fa-lungs-virus text-info"></i> Meslek Hastalıkları</h6>
+                            <p class="small text-muted">
+                                Çalışma ortamından kaynaklanan hastalık türleri, etkilenen organlar, belirtiler ve bu hastalıklardan korunma yollarını içeren detaylı rehber.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="ad-box">
+                    <i class="fa-solid fa-percent" style="font-size: 3rem; color: #e67e22; margin-bottom: 10px;"></i>
+                    <h3 style="color: #d35400; font-weight: bold; margin: 10px 0; text-transform: uppercase;">FIRSAT ÜRÜNLERİ</h3>
+                    <p style="font-size: 0.95rem; color: #555; margin-bottom: 15px;">
+                        İş Güvenliği Ekipmanlarında Sezon İndirimi Başladı!
+                    </p>
+                    <a href="https://www.amazon.com.tr/s?k=iş+güvenliği+malzemeleri" target="_blank" style="text-decoration: none;">
+                        <button class="ad-btn" style="cursor: pointer;"> Şimdi İncele <i class="fa-solid fa-arrow-right"></i></button>
+                    </a>
+                </div>
+
+                <div class="mt-4 p-4 rounded" style="background-color: #f0f4f8;">
+                    <h4 class="h5 font-weight-bold text-navy">Kullanılan Metodoloji</h4>
+                    <p class="mb-3">
+                        Risk değerlendirmesi süreçlerinde endüstride yaygın olarak kabul gören <strong>L Tipi (5x5) Matris</strong> yöntemi temel alınmıştır.
+                    </p>
+                    <div class="alert alert-light border shadow-sm text-navy" role="alert">
+                        <strong>🧮 Hesaplama Formülü:</strong> Risk Skoru = Olasılık x Şiddet
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-white text-center py-4 mt-5" style="background-color: #2c3e50;">
+        <p class="mb-0">© 2024 İSG Risk Simülatörü Projesi. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İSG Refleks Oyunu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* OYUN ALANI STİLLERİ */
+        #game-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 500px;
+            background: linear-gradient(to bottom, #87CEEB, #f0f0f0);
+            border: 4px solid #2c3e50;
+            border-radius: 10px;
+            margin: 0 auto;
+            overflow: hidden;
+            cursor: none; /* Oyun içinde fareyi gizle */
+        }
+
+        #player {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            font-size: 50px;
+            transform: translateX(-50%);
+            transition: left 0.05s linear;
+        }
+
+        .item { position: absolute; font-size: 35px; top: -50px; }
+
+        /* ÜST BİLGİ VE BUTON KATMANI */
+        #ui-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* Elemanları yukarı hizala */
+            z-index: 10;
+            pointer-events: none; /* Tıklamaları alta geçir (buton hariç) */
+        }
+
+        /* Skor ve Can Kutuları */
+        .hud-box { 
+            background: rgba(255,255,255,0.8); 
+            padding: 5px 15px; 
+            border-radius: 15px; 
+            font-weight: bold; 
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* YENİ: ÇIKIŞ BUTONU STİLİ */
+        .exit-btn {
+            background-color: #c0392b;
+            color: white;
+            border: 2px solid white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer; /* Buton üzerindeyken fare görünsün */
+            pointer-events: auto; /* Tıklanabilir olsun */
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .exit-btn:hover { background-color: #e74c3c; transform: scale(1.05); }
+
+        #start-screen, #game-over-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 20;
+            text-align: center;
+        }
+
+        .btn-game {
+            background-color: #e67e22; color: white; border: none; padding: 15px 30px;
+            font-size: 1.2rem; border-radius: 50px; margin-top: 20px; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 0 15px rgba(230, 126, 34, 0.6);
+        }
+        .btn-game:hover { transform: scale(1.1); background-color: #d35400; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo"><h1><i class="fa-solid fa-helmet-safety"></i> İSG Simülatörü</h1></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="risk.php">Simülatör</a></li>
+                    <li><a href="quiz.html">Risk Avcısı</a></li>
+                    <li><a href="oyun.html" class="active">İSG Oyunu</a></li>
+                    <li><a href="meslek_hastaliklari.html">Meslek Hastalıkları</a></li>
+                    <li><a href="videolar.html"class="active">Eğitim Videoları</a></li>
+                    <li><a href="about.html">Hakkında</a></li>
+                    <li><a href="contact.php">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container text-center mt-4">
+        
+        <h2 class="mb-3" style="color:#2c3e50;"><i class="fa-solid fa-gamepad"></i> İSG Refleks Oyunu</h2>
+        <p>Mouse'u sağa sola hareket ettirerek <b>Güvenlik Ekipmanlarını (⛑️,🧯,👓)</b> topla, tehlikelerden (🧱,🍌,🔥) kaç!</p>
+
+        <div id="game-container">
+            <div id="ui-layer">
+                <div class="hud-box"><i class="fa-solid fa-star text-warning"></i> <span id="score">0</span></div>
+                
+                <a href="simulator.php" class="exit-btn" title="Simülatöre Dön">
+                    <i class="fa-solid fa-door-open"></i> Çıkış
+                </a>
+
+                <div class="hud-box"><i class="fa-solid fa-heart text-danger"></i> <span id="lives">3</span></div>
+            </div>
+
+            <div id="start-screen">
+                <h1 style="color:#e67e22;">HAZIR MISIN?</h1>
+                <p>Ekipmanları topla, kazaları önle!</p>
+                <button class="btn-game" onclick="startGame()">OYUNA BAŞLA ▶</button>
+            </div>
+
+            <div id="game-over-screen" style="display: none;">
+                <h1 class="text-danger">KAZA GEÇİRDİN! 🚑</h1>
+                <h3>Toplam Puan: <span id="final-score">0</span></h3>
+                <p>Bir dahaki sefere daha dikkatli ol.</p>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-game" onclick="resetGame()">TEKRAR DENE ↻</button>
+                    <a href="simulator.php" class="btn-game" style="background-color: #c0392b; text-decoration:none;">ÇIKIŞ ✖</a>
+                </div>
+            </div>
+
+            <div id="player">👷‍♂️</div>
+        </div>
+
+        <div class="mt-3">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="alert alert-info">
+                        <strong><i class="fa-solid fa-circle-info"></i> İpucu:</strong> Baret, Gözlük ve Yangın Tüpü hayat kurtarır (+10 Puan). <br> Tuğla ve Muz kabuğu iş kazasına sebep olur (-1 Can).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const container = document.getElementById('game-container');
+        const player = document.getElementById('player');
+        const scoreEl = document.getElementById('score');
+        const livesEl = document.getElementById('lives');
+        const startScreen = document.getElementById('start-screen');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const finalScoreEl = document.getElementById('final-score');
+
+        let score = 0;
+        let lives = 3;
+        let gameRunning = false;
+        let gameSpeed = 3;
+        let spawnRate = 1000;
+        let gameInterval, spawnInterval, difficultyInterval;
+
+        const items = [
+            { icon: '⛑️', type: 'good' }, { icon: '🧯', type: 'good' }, 
+            { icon: '👓', type: 'good' }, { icon: '🧤', type: 'good' },
+            { icon: '🧱', type: 'bad' }, { icon: '🍌', type: 'bad' }, 
+            { icon: '🔥', type: 'bad' }, { icon: '💣', type: 'bad' }
+        ];
+
+        // MOUSE HAREKETİ
+        container.addEventListener('mousemove', (e) => {
+            if (!gameRunning) return;
+            let rect = container.getBoundingClientRect();
+            let x = e.clientX - rect.left;
+            if (x < 30) x = 30;
+            if (x > rect.width - 30) x = rect.width - 30;
+            player.style.left = x + 'px';
+        });
+
+        function startGame() {
+            score = 0; lives = 3; gameSpeed = 3; spawnRate = 1000;
+            updateUI();
+            startScreen.style.display = 'none';
+            gameOverScreen.style.display = 'none';
+            document.querySelectorAll('.item').forEach(e => e.remove());
+            gameRunning = true;
+            gameInterval = setInterval(gameLoop, 20);
+            spawnInterval = setTimeout(spawnItem, spawnRate);
+            difficultyInterval = setInterval(() => {
+                gameSpeed += 0.5;
+                if(spawnRate > 400) spawnRate -= 50;
+            }, 10000);
+        }
+
+        function spawnItem() {
+            if (!gameRunning) return;
+            const itemData = items[Math.floor(Math.random() * items.length)];
+            const el = document.createElement('div');
+            el.classList.add('item');
+            el.innerText = itemData.icon;
+            el.dataset.type = itemData.type;
+            el.style.left = Math.floor(Math.random() * (container.offsetWidth - 40)) + 'px';
+            el.style.top = '-50px';
+            container.appendChild(el);
+            spawnInterval = setTimeout(spawnItem, spawnRate);
+        }
+
+        function gameLoop() {
+            const allItems = document.querySelectorAll('.item');
+            allItems.forEach(item => {
+                let top = parseInt(window.getComputedStyle(item).top);
+                item.style.top = (top + gameSpeed) + 'px';
+
+                if (checkCollision(player, item)) {
+                    if (item.dataset.type === 'good') {
+                        score += 10;
+                        player.style.filter = "drop-shadow(0 0 10px lime)";
+                        setTimeout(() => player.style.filter = "none", 200);
+                    } else {
+                        lives--;
+                        player.style.filter = "drop-shadow(0 0 10px red)";
+                        setTimeout(() => player.style.filter = "none", 200);
+                        container.style.transform = "translateX(5px)";
+                        setTimeout(() => container.style.transform = "translateX(0)", 100);
+                    }
+                    updateUI();
+                    item.remove();
+                    if (lives <= 0) gameOver();
+                }
+                if (top > container.offsetHeight) item.remove();
+            });
+        }
+
+        function checkCollision(p, i) {
+            let pR = p.getBoundingClientRect();
+            let iR = i.getBoundingClientRect();
+            return !(pR.top > iR.bottom || pR.right < iR.left || pR.bottom < iR.top || pR.left > iR.right);
+        }
+
+        function updateUI() {
+            scoreEl.innerText = score;
+            livesEl.innerText = lives;
+        }
+
+        function gameOver() {
+            gameRunning = false;
+            clearInterval(gameInterval); clearInterval(difficultyInterval); clearTimeout(spawnInterval);
+            finalScoreEl.innerText = score;
+            gameOverScreen.style.display = 'flex';
+        }
+
+        function resetGame() { startGame(); }
+    </script>
+
+</body>
+</html>
